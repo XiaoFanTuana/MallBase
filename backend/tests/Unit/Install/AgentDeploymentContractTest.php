@@ -457,11 +457,17 @@ final class AgentDeploymentContractTest extends TestCase
             $documentation,
         );
         self::assertStringContainsString('Platform 不在 MallBase 宿主机执行 `chmod`', $documentation);
+        self::assertStringContainsString('[release-build.md](./release-build.md)', $documentation);
+        self::assertStringContainsString('不进入 Agent 运行时包', $documentation);
+
+        $releaseBuildDocumentation = $this->read('docs/install/release-build.md');
         foreach ([
-            '`VERSION`', '`SOURCE_COMMIT`', 'release key', '`build-release.sh`',
-            '`dist/agent-manifest.json`', '不进入 Agent 运行时包',
+            './scripts/release.sh build', '--version "$VERSION"',
+            '--platform-repo "$PLATFORM_ROOT"', '`dist/vX.Y.Z/`',
+            '`agent-manifest.json` 留在 Agent Release 中作为构建证据',
+            '任一 `cmp` 失败',
         ] as $releaseContract) {
-            self::assertStringContainsString($releaseContract, $documentation);
+            self::assertStringContainsString($releaseContract, $releaseBuildDocumentation);
         }
     }
 
