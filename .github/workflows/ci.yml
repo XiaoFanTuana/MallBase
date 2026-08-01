@@ -173,13 +173,24 @@ jobs:
           deploy/docker/tests/ensure-env-test.sh
           deploy/docker/tests/prepare-data-dirs-test.sh
           deploy/release/build-full-release.sh
+          deploy/release/build-release-components.sh
+          deploy/release/release.sh
           deploy/release/tests/build-full-release-test.sh
+          deploy/release/tests/build-release-components-test.sh
+          deploy/release/tests/release-plan-test.sh
 
       - name: Run Docker environment contract tests
         run: |
           sh deploy/docker/tests/cleanup-dev-test.sh
           sh deploy/docker/tests/ensure-env-test.sh
           sh deploy/docker/tests/prepare-data-dirs-test.sh
+
+      - name: Run release and upgrade contract tests
+        run: |
+          sh deploy/docker/tests/host-preflight-test.sh
+          sh deploy/release/tests/build-full-release-test.sh
+          sh deploy/release/tests/build-release-components-test.sh
+          sh deploy/release/tests/release-plan-test.sh
 
       - name: Validate Compose files
         run: |
